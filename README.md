@@ -16,6 +16,7 @@ A web platform for building, configuring and evaluating RAG (Retrieval-Augmented
 ```bash
 cd backend
 pip install -r requirements.txt
+cp config.example.py config.py   # then edit config.py (at least JWT_SECRET)
 python app.py
 ```
 
@@ -39,7 +40,7 @@ Flask automatically serves the built frontend from `frontend/dist/` — no separ
 
 ## Configuration
 
-`backend/config.py` is not versioned (it contains secrets), so each environment creates its own. These are the settings it holds:
+`backend/config.py` is not versioned (it contains secrets), so each environment creates its own from the template `backend/config.example.py`. These are the settings it holds:
 
 | Variable | Default | Description |
 |---|---|---|
@@ -60,6 +61,7 @@ Flask automatically serves the built frontend from `frontend/dist/` — no separ
 RAG-chatbot-web/
 ├── backend/
 │   ├── app.py                  # Flask entry point (port 5001), also serves the built frontend
+│   ├── config.example.py       # Configuration template (copy to config.py)
 │   ├── config.py               # Configuration (not versioned)
 │   ├── rag_catalog.py          # Catalog of RAG techniques and their incompatibilities
 │   ├── states.py               # Document / evaluation-run states and allowed transitions
